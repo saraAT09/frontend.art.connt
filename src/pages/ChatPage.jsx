@@ -64,7 +64,7 @@ export default function ChatPage() {
       body: text
     })
 
-    // 🔥 IMPORTANT : utiliser réponse backend
+    //  IMPORTANT : utiliser réponse backend
     setMessages(prev => [...prev, data])
     setText('')
 

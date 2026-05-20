@@ -30,7 +30,7 @@ export function NotificationProvider({ children }) {
     return () => clearInterval(id)
   }, [token, fetch])
 
-  // ✅ LIRE = SUPPRIMER directement
+  //  LIRE = SUPPRIMER directement
   const markRead = async (id) => {
   try {
     await notifAPI.markRead(id) // doit faire DELETE
@@ -38,13 +38,13 @@ export function NotificationProvider({ children }) {
     console.log(e)
   }
 
-  // 🔥 recharge serveur (OBLIGATOIRE)
+  //  recharge serveur (OBLIGATOIRE)
   const { data } = await notifAPI.list()
   setNotifications(data.notifications)
   setUnreadCount(data.unread_count)
 }
 
-  // ✅ TOUT SUPPRIMER
+  //  TOUT SUPPRIMER
   const markAllRead = useCallback(async () => {
     try {
       await notifAPI.markAllRead()
@@ -54,7 +54,7 @@ export function NotificationProvider({ children }) {
     setUnreadCount(0)
   }, [])
 
-  // 🔥 push realtime
+  // push realtime
   const push = useCallback((notif) => {
     setNotifications(prev => [notif, ...prev])
     setUnreadCount(prev => prev + 1)

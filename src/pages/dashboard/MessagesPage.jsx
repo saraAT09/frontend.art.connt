@@ -21,7 +21,7 @@ export default function MessagesPage() {
       .catch(() => setConvs([]))
       .finally(() => setLoading(false))
 
-  }, [unreadCount]) // 🔥 refresh auto quand notif/message change
+  }, [unreadCount]) // refresh auto quand notif/message change
 
   const initials = name =>
     name?.split(' ').map(w => w[0]).join('').slice(0, 2).toUpperCase() || '?'
